@@ -17,6 +17,13 @@
     .contact{padding:36px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(123,109,240,.17),rgba(49,190,174,.1));display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:30px;letter-spacing:-1px;margin:0 0 6px}.contact p{color:var(--muted);margin:0}.footer{padding:30px 0 38px;color:#7f8ba4;font-size:13px;display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:65px}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.reveal.show{opacity:1;transform:none}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
     @media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0 45px}.visual{min-height:250px}.orb{width:175px;height:175px}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}.grid{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}h1{letter-spacing:-2px}}
+    .download-btn{margin-top:18px;cursor:pointer;background:linear-gradient(110deg,#8174f5,#43cdbd);color:#08111e;border:0}
+    .download-overlay{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:rgba(3,7,16,.78);backdrop-filter:blur(9px)}
+    .download-overlay.open{display:grid}.download-box{width:min(440px,100%);padding:26px;border:1px solid var(--line);border-radius:20px;background:#101a2c;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+    .download-box h3{font-size:24px;margin:0 0 7px}.download-box p{color:var(--muted);margin:0 0 20px}
+    .download-options{display:grid;gap:11px}.download-option{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035);font-weight:750;transition:.2s}
+    .download-option:hover{border-color:var(--accent2);transform:translateY(-2px)}.download-option small{display:block;color:var(--muted);font-weight:400}
+    .download-close{margin-top:17px;width:100%;cursor:pointer;background:rgba(255,255,255,.06);color:var(--text)}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -40,7 +47,7 @@
         <div class="section-head"><div class="kicker">Мои работы</div><h2>Проекты, над которыми я работаю</h2><p>Практика на собственных идеях — от интерфейса до логики приложения.</p></div>
         <div class="grid">
           <article class="card reveal"><div class="cardtop"><div class="symbol">💬</div><span class="status status-dev">В разработке</span></div><h3>DimaNet</h3><p>Интернет-мессенджер для общения из любой точки мира: создание аккаунта, переписка, отправка файлов и голосовые звонки.</p><div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Web</span></div></article>
-          <article class="card reveal"><div class="cardtop"><div class="symbol">🖥️</div><span class="status status-done">Завершён</span></div><h3>RemoteTouch</h3><p>Готовый проект для удалённого управления компьютером с телефона: просмотр экрана, управление мышью и клавиатурой.</p><div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Сеть</span></div></article>
+          <article class="card reveal"><div class="cardtop"><div class="symbol">🖥️</div><span class="status status-done">Завершён</span></div><h3>RemoteTouch</h3><p>Готовый проект для удалённого управления компьютером с телефона: просмотр экрана, управление мышью и клавиатурой.</p><div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Сеть</span></div><button class="btn download-btn" type="button" onclick="openDownloads()">Скачать RemoteTouch ↓</button></article>
           <article class="card reveal"><div class="cardtop"><div class="symbol">🧭</div><span class="status status-dev">В разработке</span></div><h3>GeminiCraft AI</h3><p>Мод Minecraft с алгоритмами поиска пути и навигации по игровому миру.</p><div class="tags"><span class="tag">Java</span><span class="tag">Fabric</span><span class="tag">Minecraft</span></div></article>
           <article class="card reveal"><div class="cardtop"><div class="symbol">⚔️</div><span class="status status-dev">В разработке</span></div><h3>PvP Assistant</h3><p>Мод Minecraft с дополнительными PvP-функциями и удобными игровыми подсказками.</p><div class="tags"><span class="tag">Java</span><span class="tag">Fabric</span><span class="tag">Моды</span></div></article>
         </div>
@@ -66,9 +73,23 @@
         <div class="contact reveal"><div><h2>Есть идея? Давай обсудим.</h2><p>Напиши мне через GitHub — расскажи, что нужно сделать.</p></div><a class="btn primary" href="https://github.com/dima167Rp52" target="_blank" rel="noopener noreferrer">Мой GitHub ↗</a></div>
       </section>
     </main>
+    <div class="download-overlay" id="downloadOverlay" role="dialog" aria-modal="true" aria-labelledby="downloadTitle" onclick="if(event.target===this)closeDownloads()">
+      <div class="download-box">
+        <h3 id="downloadTitle">Скачать RemoteTouch</h3>
+        <p>Выбери версию для своего устройства.</p>
+        <div class="download-options">
+          <a class="download-option" href="https://github.com/dima167Rp52/RemoteTouch-Desktop/releases/latest/download/RemoteTouch.exe"><span>🖥️</span><span>Для Windows<small>RemoteTouch.exe</small></span></a>
+          <a class="download-option" href="https://github.com/dima167Rp52/RemoteTouch-Desktop/releases/latest/download/RemoteTouch.apk"><span>📱</span><span>Для Android<small>RemoteTouch.apk</small></span></a>
+        </div>
+        <button class="btn download-close" type="button" onclick="closeDownloads()">Закрыть</button>
+      </div>
+    </div>
     <footer class="footer"><span>© <span id="year"></span> DimaDev</span><span>Создано с интересом к разработке.</span></footer>
   </div>
   <script>
+    function openDownloads(){document.getElementById('downloadOverlay').classList.add('open');document.body.style.overflow='hidden'}
+    function closeDownloads(){document.getElementById('downloadOverlay').classList.remove('open');document.body.style.overflow=''}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDownloads()});
     document.getElementById('year').textContent = new Date().getFullYear();
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
