@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="DimaDev — разработка сайтов, приложений, Windows-утилит и модов Minecraft.">
+  <title>DimaDev — разработка приложений и сайтов</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--panel2:#14213a;--text:#f3f6ff;--muted:#a4b0c7;--line:rgba(177,197,255,.14);--accent:#8b7cff;--accent2:#45d6c5}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(85,75,190,.2),transparent 36%),radial-gradient(ellipse at 0% 35%,rgba(36,177,165,.1),transparent 30%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.logo{font-size:21px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--accent2)}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--text)}
+    .hero{padding:94px 0 82px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:#c7d2ea;background:rgba(255,255,255,.035);font-size:13px}.dot{width:8px;height:8px;background:var(--accent2);border-radius:50%;box-shadow:0 0 14px var(--accent2)}h1{font-size:clamp(42px,6.5vw,76px);line-height:1.04;letter-spacing:-3.5px;margin:23px 0}.gradient{background:linear-gradient(100deg,#a99fff,#64e2d1);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{max-width:650px;color:var(--muted);font-size:18px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s;border:1px solid var(--line)}.btn:hover{transform:translateY(-3px)}.primary{background:linear-gradient(110deg,#8174f5,#43cdbd);color:#08111e;border:0}.secondary{background:rgba(255,255,255,.04)}.visual{min-height:310px;display:grid;place-items:center;position:relative}.orb{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c5bdff,#7668e9 40%,#263c69 72%,#101a2c);box-shadow:0 0 90px rgba(126,111,255,.28),inset -20px -25px 45px rgba(0,0,0,.3);position:relative;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(164,225,255,.35);border-radius:50%;inset:-24px;transform:rotate(-25deg) scaleY(.42)}.orb:after{inset:-48px;transform:rotate(35deg) scaleY(.32);border-color:rgba(126,230,210,.25)}.orbtext{position:absolute;font-size:52px;font-weight:900;letter-spacing:-4px;color:#fff;text-shadow:0 5px 24px #3a347e}
+    section{padding:65px 0}.section-head{margin-bottom:28px}.kicker{color:var(--accent2);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800}.section-head h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:7px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(20,33,58,.92),rgba(13,22,39,.92));border:1px solid var(--line);border-radius:19px;padding:25px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:rgba(139,124,255,.5)}.cardtop{display:flex;align-items:center;justify-content:space-between;gap:12px}.symbol{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:rgba(139,124,255,.15);font-size:22px}.status{font-size:11px;color:#9ce7db;background:rgba(69,214,197,.1);border:1px solid rgba(69,214,197,.18);padding:4px 9px;border-radius:99px}.card h3{font-size:21px;margin:18px 0 5px}.card p{color:var(--muted);margin:0}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font-size:12px;color:#c3cce0;background:rgba(255,255,255,.055);padding:5px 9px;border-radius:7px}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.service{padding:20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.service b{display:block;margin:8px 0 4px}.service p{color:var(--muted);font-size:13px;margin:0}.service .ico{font-size:22px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:20px;border-left:2px solid var(--accent);background:rgba(255,255,255,.025);border-radius:0 13px 13px 0}.step strong{font-size:14px}.step p{color:var(--muted);font-size:14px;margin:6px 0 0}
+    .contact{padding:36px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(123,109,240,.17),rgba(49,190,174,.1));display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:30px;letter-spacing:-1px;margin:0 0 6px}.contact p{color:var(--muted);margin:0}.footer{padding:30px 0 38px;color:#7f8ba4;font-size:13px;display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:65px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.reveal.show{opacity:1;transform:none}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0 45px}.visual{min-height:250px}.orb{width:175px;height:175px}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}.grid{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}h1{letter-spacing:-2px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="logo" href="#">DIMA<span>DEV</span></a>
+      <nav class="navlinks" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#contact">Контакты</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Разработка • идеи • технологии</div>
+          <h1>Превращаю идеи<br>в <span class="gradient">рабочие проекты.</span></h1>
+          <p class="lead">Привет! Я Dima. Создаю сайты, приложения, полезные программы для Windows и моды Minecraft. Люблю разбираться в сложных задачах и доводить идеи до работающего результата.</p>
+          <div class="actions"><a class="btn primary" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#projects">Посмотреть проекты</a></div>
+        </div>
+        <div class="visual" aria-hidden="true"><div class="orb"></div><div class="orbtext">D.</div></div>
+      </section>
+      <section id="projects">
+        <div class="section-head"><div class="kicker">Мои работы</div><h2>Проекты, над которыми я работаю</h2><p>Практика на собственных идеях — от интерфейса до логики приложения.</p></div>
+        <div class="grid">
+          <article class="card reveal"><div class="cardtop"><div class="symbol">💬</div><span class="status">В разработке</span></div><h3>DimaNet</h3><p>Мессенджер для общения по локальной сети и через интернет. Работаю над сообщениями, файлами, профилями и голосовыми звонками.</p><div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Web</span></div></article>
+          <article class="card reveal"><div class="cardtop"><div class="symbol">🖥️</div><span class="status">В разработке</span></div><h3>RemoteTouch</h3><p>Проект удалённого управления компьютером с телефона: просмотр экрана, управление мышью и клавиатурой.</p><div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Сеть</span></div></article>
+          <article class="card reveal"><div class="cardtop"><div class="symbol">🧭</div><span class="status">В разработке</span></div><h3>GeminiCraft AI</h3><p>Мод Minecraft с алгоритмами поиска пути и навигации по игровому миру.</p><div class="tags"><span class="tag">Java</span><span class="tag">Fabric</span><span class="tag">Minecraft</span></div></article>
+          <article class="card reveal"><div class="cardtop"><div class="symbol">⚔️</div><span class="status">В разработке</span></div><h3>PvP Assistant</h3><p>Мод Minecraft с дополнительными PvP-функциями и удобными игровыми подсказками.</p><div class="tags"><span class="tag">Java</span><span class="tag">Fabric</span><span class="tag">Моды</span></div></article>
+        </div>
+      </section>
+      <section id="services">
+        <div class="section-head"><div class="kicker">Чем могу помочь</div><h2>Что я разрабатываю</h2><p>Начинаю с понятной задачи и согласовываю результат до начала работы.</p></div>
+        <div class="services">
+          <div class="service"><div class="ico">🌐</div><b>Сайты</b><p>Лендинги, страницы проектов и небольшие веб-приложения.</p></div>
+          <div class="service"><div class="ico">📱</div><b>Приложения</b><p>Простые Android-приложения и интерфейсы.</p></div>
+          <div class="service"><div class="ico">⚙️</div><b>Windows-программы</b><p>Утилиты, автоматизация и небольшие инструменты.</p></div>
+          <div class="service"><div class="ico">🧱</div><b>Minecraft</b><p>Моды, игровые механики и помощь с Java-кодом.</p></div>
+        </div>
+      </section>
+      <section>
+        <div class="section-head"><div class="kicker">Как проходит работа</div><h2>Просто и понятно</h2></div>
+        <div class="steps">
+          <div class="step"><strong>01 — Обсуждаем задачу</strong><p>Уточняем, что нужно сделать, какие функции важны и какой результат ожидается.</p></div>
+          <div class="step"><strong>02 — Согласовываем план</strong><p>Определяем сроки, стоимость и этапы до начала разработки.</p></div>
+          <div class="step"><strong>03 — Разрабатываю и проверяю</strong><p>Показываю результат, исправляю согласованные недочёты и передаю проект.</p></div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="contact reveal"><div><h2>Есть идея? Давай обсудим.</h2><p>Напиши мне через GitHub — расскажи, что нужно сделать.</p></div><a class="btn primary" href="https://github.com/dima167Rp52" target="_blank" rel="noopener noreferrer">Мой GitHub ↗</a></div>
+      </section>
+    </main>
+    <footer class="footer"><span>© <span id="year"></span> DimaDev</span><span>Создано с интересом к разработке.</span></footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
