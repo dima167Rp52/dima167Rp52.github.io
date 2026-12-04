@@ -35,6 +35,17 @@
     .request-form label[hidden]{display:none}
     .file-hint,.request-note{font-size:12px;color:var(--muted);font-weight:400}.request-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
     .request-actions button{cursor:pointer}.request-status{font-size:13px;color:var(--accent2);min-height:20px}
+    .requests-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:-12px 0 14px}
+    .public-requests-list{display:grid;gap:10px}
+    .public-request{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(20,33,58,.8),rgba(13,22,39,.8))}
+    .public-request-main{min-width:0}.public-request-id{font-size:12px;color:var(--accent2);font-weight:800;letter-spacing:.5px}
+    .public-request-task{font-weight:700;overflow-wrap:anywhere}.public-request-date{font-size:12px;color:var(--muted)}
+    .public-request-status{flex:none;font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#dce5f8}
+    .public-request-status[data-status="В работе"]{color:#ffd08a;border-color:rgba(255,190,90,.3);background:rgba(255,166,64,.1)}
+    .public-request-status[data-status="Завершена"]{color:#9ce7b0;border-color:rgba(69,214,110,.28);background:rgba(69,214,110,.1)}
+    .public-request-status[data-status="Отклонена"]{color:#ffaaaa;border-color:rgba(255,120,120,.25);background:rgba(255,100,100,.08)}
+    .public-request-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+    @media(max-width:520px){.public-request{align-items:flex-start;flex-direction:column;gap:9px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -131,6 +142,11 @@
         </form>
       </div>
     </div>
+      <section id="public-requests">
+        <div class="section-head"><div class="kicker">Прозрачность работы</div><h2>Все заявки</h2><p>Номер и текущий этап каждой заявки. Список обновляется автоматически каждые 10 секунд.</p></div>
+        <div class="requests-meta"><span id="requestsUpdated">Загружаем заявки…</span><span>Обновление: 10 сек.</span></div>
+        <div class="public-requests-list" id="publicRequestsList" aria-live="polite"><div class="public-request-empty">Загружаем список заявок…</div></div>
+      </section>
     <footer class="footer"><span>© <span id="year"></span> DimaDev</span><span>Создано с интересом к разработке.</span></footer>
   </div>
   <script>
@@ -171,6 +187,37 @@
       reader.onerror=()=>status.textContent='Не удалось прочитать файл.';
       reader.readAsDataURL(file);
     });
+    function renderPublicRequests(data){
+      const list=document.getElementById('publicRequestsList');
+      const updated=document.getElementById('requestsUpdated');
+      if(!data || !Array.isArray(data.requests)){updated.textContent='Не удалось загрузить заявки';return}
+      list.replaceChildren();
+      if(data.requests.length===0){
+        const empty=document.createElement('div');empty.className='public-request-empty';empty.textContent='Пока заявок нет.';list.appendChild(empty);
+      }else{
+        data.requests.forEach(item=>{
+          const card=document.createElement('article');card.className='public-request';
+          const main=document.createElement('div');main.className='public-request-main';
+          const id=document.createElement('div');id.className='public-request-id';id.textContent=item.number||'Заявка';
+          const task=document.createElement('div');task.className='public-request-task';task.textContent=item.task||'Задача';
+          const date=document.createElement('div');date.className='public-request-date';date.textContent=item.date||'';
+          main.append(id,task,date);
+          const status=document.createElement('span');status.className='public-request-status';status.textContent=item.status||'Новая';status.dataset.status=status.textContent;
+          card.append(main,status);list.appendChild(card);
+        });
+      }
+      updated.textContent='Последнее обновление: '+new Date().toLocaleTimeString('ru-RU');
+    }
+    window.dimaRequestsCallback=renderPublicRequests;
+    function loadPublicRequests(){
+      const script=document.createElement('script');
+      script.src=REQUEST_ENDPOINT+'?callback=dimaRequestsCallback&_='+Date.now();
+      script.onerror=()=>{document.getElementById('requestsUpdated').textContent='Не удалось получить список заявок';};
+      document.body.appendChild(script);
+      script.onload=()=>script.remove();
+    }
+    loadPublicRequests();
+    setInterval(loadPublicRequests,10000);
     function openDownloads(){document.getElementById('downloadOverlay').classList.add('open');document.body.style.overflow='hidden'}
     function closeDownloads(){document.getElementById('downloadOverlay').classList.remove('open');document.body.style.overflow=''}
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDownloads();closeRequest()}});
