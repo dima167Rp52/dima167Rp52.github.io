@@ -30,8 +30,9 @@
     .request-overlay.open{display:grid}.request-box{width:min(520px,100%);max-height:92vh;overflow:auto;padding:25px;border:1px solid var(--line);border-radius:20px;background:#101a2c;box-shadow:0 24px 80px rgba(0,0,0,.5)}
     .request-box h3{font-size:24px;margin:0 0 6px}.request-box>p{color:var(--muted);margin:0 0 20px}
     .request-form{display:grid;gap:13px}.request-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#dce5f8}
-    .request-form input,.request-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1425;color:var(--text);font:inherit}
+    .request-form input,.request-form textarea,.request-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1425;color:var(--text);font:inherit}
     .request-form textarea{min-height:90px;resize:vertical}.request-form input[type=file]{padding:10px;font-size:12px}
+    .request-form label[hidden]{display:none}
     .file-hint,.request-note{font-size:12px;color:var(--muted);font-weight:400}.request-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
     .request-actions button{cursor:pointer}.request-status{font-size:13px;color:var(--accent2);min-height:20px}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -98,17 +99,28 @@
     <div class="request-overlay" id="requestOverlay" role="dialog" aria-modal="true" aria-labelledby="requestTitle" onclick="if(event.target===this)closeRequest()">
       <div class="request-box">
         <h3 id="requestTitle">Оставить заявку</h3>
-        <p>Опиши задачу и прикрепи файл с проектом или кодом.</p>
+        <p>Выбери тип задачи, опиши её и при желании приложи файл.</p>
         <form class="request-form" id="requestForm">
           <label>Что нужно сделать?
-            <input name="task" required maxlength="120" placeholder="Например: исправить ошибку в программе">
+            <select name="taskType" id="taskType" required>
+              <option value="">Выбери вариант</option>
+              <option value="Создать">Создать</option>
+              <option value="Исправить">Исправить</option>
+              <option value="Добавить">Добавить</option>
+              <option value="Изменить">Изменить</option>
+              <option value="Улучшить">Улучшить</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </label>
+          <label id="customTaskLabel" hidden>Напиши свой вариант
+            <input name="customTask" id="customTask" maxlength="120" placeholder="Что именно нужно сделать?">
           </label>
           <label>Описание задачи
             <textarea name="description" required maxlength="3000" placeholder="Что происходит и какой результат нужен?"></textarea>
           </label>
-          <label>Файл проекта или кода
-            <input name="file" id="requestFile" type="file" required>
-            <span class="file-hint">Можно прикрепить ZIP, Java, Python, JS, HTML, TXT или скриншот. Максимум 8 МБ.</span>
+          <label>Файл проекта или кода (необязательно)
+            <input name="file" id="requestFile" type="file">
+            <span class="file-hint">Можешь приложить ZIP, Java, Python, JS, HTML, TXT или скриншот. Максимум 8 МБ. Можно отправить заявку и без файла.</span>
           </label>
           <label>Как с тобой связаться?
             <input name="contact" required maxlength="160" placeholder="Ник или ссылка для связи">
@@ -126,23 +138,36 @@
     const REQUEST_ENDPOINT = "https://script.google.com/macros/s/AKfycbzfFWyxCc-nyeufOgxpjNWBxf2MVFJXI5UR9r1F5W6cyKOKJl12XGH4ai2iS8QxTikx/exec";
     function openRequest(){document.getElementById('requestOverlay').classList.add('open');document.body.style.overflow='hidden'}
     function closeRequest(){document.getElementById('requestOverlay').classList.remove('open');document.body.style.overflow=''}
+    const taskTypeSelect=document.getElementById('taskType');
+    const customTaskLabel=document.getElementById('customTaskLabel');
+    const customTaskInput=document.getElementById('customTask');
+    taskTypeSelect.addEventListener('change',()=>{
+      const custom=taskTypeSelect.value==='Другое';
+      customTaskLabel.hidden=!custom;
+      customTaskInput.required=custom;
+    });
     document.getElementById('requestForm').addEventListener('submit', async e=>{
       e.preventDefault();
       const status=document.getElementById('requestStatus');
       const file=document.getElementById('requestFile').files[0];
-      if(!REQUEST_ENDPOINT){status.textContent='Приём заявок ещё настраивается. Скоро заработает!';return}
-      if(!file){status.textContent='Прикрепи файл.';return}
-      if(file.size>8*1024*1024){status.textContent='Файл больше 8 МБ. Выбери файл поменьше.';return}
+      if(!REQUEST_ENDPOINT){status.textContent='Приём заявок ещё настраивается.';return}
+      if(file && file.size>8*1024*1024){status.textContent='Файл больше 8 МБ. Выбери файл поменьше.';return}
+      const task=taskTypeSelect.value==='Другое'?customTaskInput.value.trim():taskTypeSelect.value;
+      if(!task){status.textContent='Выбери тип задачи.';return}
       status.textContent='Отправляем заявку…';
-      const reader=new FileReader();
-      reader.onload=async()=>{
+      const sendPayload=async(fileData='')=>{
         try{
-          const payload={task:e.target.task.value,description:e.target.description.value,contact:e.target.contact.value,fileName:file.name,mimeType:file.type||'application/octet-stream',fileData:String(reader.result).split(',')[1]};
+          const payload={task,description:e.target.description.value,contact:e.target.contact.value,fileName:file?.name||'',mimeType:file?.type||'',fileData};
           await fetch(REQUEST_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
           status.textContent='Заявка отправлена! Спасибо.';
           e.target.reset();
+          customTaskLabel.hidden=true;
+          customTaskInput.required=false;
         }catch(err){status.textContent='Не удалось отправить. Попробуй ещё раз.'}
       };
+      if(!file){await sendPayload();return}
+      const reader=new FileReader();
+      reader.onload=()=>sendPayload(String(reader.result).split(',')[1]);
       reader.onerror=()=>status.textContent='Не удалось прочитать файл.';
       reader.readAsDataURL(file);
     });
